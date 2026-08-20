@@ -3,13 +3,23 @@ call plug#begin()
 Plug 'tpope/vim-surround'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-commentary'
+Plug 'Raimondi/delimitMate'
 
 Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
 
+Plug 'neovim/nvim-lspconfig'
+
 call plug#end()
 
+" lsp
+lua vim.lsp.enable('pyright')
+
+" mapping
 let mapleader = " "
+
+inoremap <M-n> <C-n>
+inoremap <M-p> <C-p>
 
 " for coding
 set nocompatible
@@ -20,7 +30,15 @@ set showmatch
 set wildmenu
 set wildmode=longest:full,full
 set nowrap
-set updatetime=300
+" set updatetime=500
+set signcolumn=yes
+set foldcolumn=1
+
+" completion
+set autocomplete
+set complete=.,w,b,u,t,i,o
+set completeopt=menuone,noselect
+set autocompletedelay=200
 
 " number
 set number
