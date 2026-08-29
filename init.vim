@@ -4,6 +4,7 @@ Plug 'tpope/vim-surround'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-commentary'
 Plug 'Raimondi/delimitMate'
+Plug 'windwp/nvim-autopairs'
 
 Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
@@ -13,13 +14,19 @@ Plug 'neovim/nvim-lspconfig'
 call plug#end()
 
 " lsp
-lua vim.lsp.enable('pyright')
+lua << EOF
+vim.lsp.enable('pyright')
+vim.lsp.enable('clangd')
+vim.lsp.enable('bashls')
+vim.lsp.enable('rust_analyzer')
+EOF
 
 " mapping
 let mapleader = " "
 
 inoremap <M-n> <C-n>
 inoremap <M-p> <C-p>
+inoremap <M-y> <C-y>
 
 " for coding
 set nocompatible
@@ -39,6 +46,7 @@ set autocomplete
 set complete=.,w,b,u,t,i,o
 set completeopt=menuone,noselect
 set autocompletedelay=200
+set pumheight=12
 
 " number
 set number
@@ -52,6 +60,10 @@ set listchars=tab:»\ ,trail:·,nbsp:␣
 set laststatus=2
 set termguicolors
 " set mouse=
+set wrap
+set linebreak
+set breakindent
+set showbreak=↪\
 
 " Tab
 set tabstop=4
@@ -80,3 +92,7 @@ set noswapfile
 set nobackup
 set nowritebackup
 
+" vim-plug
+lua << EOF
+require("nvim-autopairs").setup {}
+EOF
