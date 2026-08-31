@@ -21,12 +21,19 @@ vim.lsp.enable('bashls')
 vim.lsp.enable('rust_analyzer')
 EOF
 
+" delimitMate
+let delimitMate_matchpairs = "(:),[:],{:}"
+
 " mapping
 let mapleader = " "
 
+" completion selecting
 inoremap <M-n> <C-n>
 inoremap <M-p> <C-p>
 inoremap <M-y> <C-y>
+
+" rust
+autocmd Filetype rust nnoremap <buffer> <leader>r :Crun<CR>
 
 " for coding
 set nocompatible
