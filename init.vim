@@ -19,6 +19,7 @@ vim.lsp.enable('pyright')
 vim.lsp.enable('clangd')
 vim.lsp.enable('bashls')
 vim.lsp.enable('rust_analyzer')
+vim.lsp.enable('html')
 EOF
 
 " delimitMate
@@ -56,8 +57,8 @@ set autocompletedelay=200
 set pumheight=12
 
 " number
-set number
-set relativenumber
+" set number
+" set relativenumber
 
 " visual
 set scrolloff=5
