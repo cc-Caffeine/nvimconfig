@@ -10,8 +10,13 @@ Plug 'junegunn/fzf'
 Plug 'junegunn/fzf.vim'
 
 Plug 'neovim/nvim-lspconfig'
+Plug 'rust-lang/rust.vim'
+Plug 'fatih/vim-go'
 
+Plug '/home/u0/Projects/nvim/chn-char-movement'
 call plug#end()
+
+lua require('chn-char-movement').setup()
 
 " lsp
 lua << EOF
@@ -20,6 +25,7 @@ vim.lsp.enable('clangd')
 vim.lsp.enable('bashls')
 vim.lsp.enable('rust_analyzer')
 vim.lsp.enable('html')
+vim.lsp.enable('gopls')
 EOF
 
 " delimitMate
@@ -33,8 +39,10 @@ inoremap <M-n> <C-n>
 inoremap <M-p> <C-p>
 inoremap <M-y> <C-y>
 
-" rust
-autocmd Filetype rust nnoremap <buffer> <leader>r :Crun<CR>
+" leader mapping
+nnoremap <leader>f :FZF<CR>
+autocmd FileType go nnoremap <buffer> <leader>f :lua vim.lsp.buf.format({ async = true })<CR>
+
 
 " for coding
 set nocompatible
@@ -51,7 +59,7 @@ set foldcolumn=1
 
 " completion
 set autocomplete
-set complete=.,w,b,u,t,i,o
+set complete=.,o,w,b,u,t,i
 set completeopt=menuone,noselect
 set autocompletedelay=200
 set pumheight=12
@@ -63,8 +71,8 @@ set pumheight=12
 " visual
 set scrolloff=5
 set sidescrolloff=5
-set list
-set listchars=tab:»\ ,trail:·,nbsp:␣
+" set list
+" set listchars=trail:·,nbsp:␣
 set laststatus=2
 set termguicolors
 " set mouse=
